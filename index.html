@@ -205,7 +205,7 @@ function exportSpasExcel(){
 $('exportLodgingBtn').onclick=exportLodgingsExcel;$('exportSpaBtn').onclick=exportSpasExcel;
 function csvEscape(v){const s=String(v??'');return '"'+s.replace(/"/g,'""')+'"'} function exportCsv(){const arr=settlementData();let headers,rows;if(setTab==='lodging'){headers=['체크인','체크아웃','지역','담당부서','예약코드','확정번호','컷오프','대표 예약자명','영문명','생년월일','숙소명','객실타입','옵션','투숙자명단','객실수','원가(동)','판매(동)','원가($)','판매($)','손실'];rows=arr.map(x=>[x.checkIn,x.checkOut,x.region,x.dept,x.code,x.confirmNo,x.cutoffDate,x.guest,x.guestEnglish,x.guestBirthDate,x.hotel,x.room,x.option,x.guestList,x.rooms,x.costVnd,x.sellVnd,x.costUsd,x.sellUsd,hasLoss(x)?'손실':'정상'])}else{headers=['사용일','지역','매장','예약코드','예약자','상품','코스','인원','원가(동)','판매(동)','원가($)','판매($)','손실','정산상태'];rows=arr.map(x=>[x.useDate,x.region,x.store,x.code,x.guest,x.product,x.course,x.people,x.costVnd,x.sellVnd,x.costUsd,x.sellUsd,hasLoss(x)?'손실':'정상',x.settleStatus])}const csv='\ufeff'+[headers,...rows].map(r=>r.map(csvEscape).join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`${$('settleMonth').value||'전체'}_${setTab==='lodging'?'숙소':'스파'}_인보이스.csv`;a.click();URL.revokeObjectURL(a.href)} $('exportCsvBtn').onclick=exportCsv;
 $('backupBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='tripon_manager_backup.json';a.click();URL.revokeObjectURL(a.href)};$('refreshBtn').onclick=()=>loadState();
-const AUTO_REFRESH_MS=600000;
+const AUTO_REFRESH_MS=1200000;
 let autoRefreshTimer=null;
 function startAutoRefresh(){
   if(autoRefreshTimer)clearInterval(autoRefreshTimer);
